@@ -100,29 +100,15 @@ export default function Dashboard() {
             {doanhThuTheoNgay.map((row) => {
               const widthPct = Math.max(4, Math.round((Number(row.DoanhThu) / maxRevenue) * 100));
               return (
-                <div
-                  key={row.Ngay}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '100px 1fr 175px',
-                    gap: 12,
-                    alignItems: 'center',
-                    fontSize: 13
-                  }}
-                >
-                  <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{row.Ngay}</span>
-                  <div style={{ backgroundColor: '#F1F5F9', borderRadius: 999, height: 12, overflow: 'hidden' }}>
+                <div key={row.Ngay} className="revenue-chart-row">
+                  <span className="revenue-chart-date">{row.Ngay}</span>
+                  <div className="revenue-chart-track">
                     <div
-                      style={{
-                        width: `${widthPct}%`,
-                        height: '100%',
-                        background: 'linear-gradient(90deg, var(--primary) 0%, #c02652 100%)',
-                        borderRadius: 999,
-                        transition: 'width 0.35s ease'
-                      }}
+                      className="revenue-chart-fill"
+                      style={{ width: `${widthPct}%` }}
                     />
                   </div>
-                  <strong style={{ textAlign: 'right', color: 'var(--text-main)' }}>
+                  <strong className="revenue-chart-value">
                     {formatCurrency(row.DoanhThu)} ({row.SoDon} đơn)
                   </strong>
                 </div>
@@ -133,7 +119,7 @@ export default function Dashboard() {
       </div>
 
       {/* Bảng Top sách bán chạy & Cảnh báo tồn kho thấp */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
+      <div className="admin-two-col-grid">
         <div className="card table-wrap">
           <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 12, fontFamily: 'var(--font-serif)' }}>
             Top 5 sách bán chạy

@@ -164,18 +164,17 @@ export default function ManageBooks() {
           gap: 12
         }}
       >
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', flex: 1 }}>
+        <div className="admin-filter-group">
           <input
             type="text"
-            className="form-control"
-            style={{ maxWidth: 280 }}
+            className="form-control admin-filter-input"
             placeholder="Tìm tên sách hoặc tác giả..."
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
           />
           <select
-            className="form-control"
-            style={{ maxWidth: 210 }}
+            className="form-control admin-filter-select"
+
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
           >

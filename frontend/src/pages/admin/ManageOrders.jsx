@@ -106,8 +106,8 @@ export default function ManageOrders() {
       >
         <input
           type="text"
-          className="form-control"
-          style={{ maxWidth: 360 }}
+          className="form-control admin-filter-input-wide"
+
           placeholder="Tìm theo mã đơn, tên người nhận hoặc SĐT..."
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
