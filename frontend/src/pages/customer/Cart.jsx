@@ -77,7 +77,7 @@ export default function Cart() {
 
   return (
     <div className="subpage-container">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+      <div className="cart-header-row">
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 800 }}>Giỏ hàng của bạn</h1>
           <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>

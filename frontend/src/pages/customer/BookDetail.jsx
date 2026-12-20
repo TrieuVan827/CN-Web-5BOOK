@@ -163,7 +163,7 @@ export default function BookDetail() {
             </span>
           </div>
 
-          <h1 style={{ fontSize: 26, fontWeight: 800, marginBottom: 12, color: 'var(--text-main)' }}>
+          <h1 className="detail-book-title">
             {book.TenSach}
           </h1>
 
@@ -227,7 +227,7 @@ export default function BookDetail() {
             )}
           </div>
 
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div className="detail-actions-row">
             <button
               type="button"
               className="btn btn-primary"

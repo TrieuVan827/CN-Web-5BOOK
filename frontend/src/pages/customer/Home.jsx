@@ -244,7 +244,7 @@ export default function Home() {
             <div>
               <h2 className="section-title">Mới cập nhật &amp; Đề xuất</h2>
               <p className="section-subtitle">
-                Rê chuột lên bìa sách chọn <strong>Xem nhanh</strong> để đọc tóm tắt &amp; trích đoạn
+                Chọn <strong>Xem nhanh</strong> trên bìa sách để đọc tóm tắt &amp; trích đoạn miễn phí
               </p>
             </div>
             <button
@@ -406,6 +406,7 @@ export default function Home() {
         className={`preview-drawer-panel ${previewDrawerOpen ? 'drawer-open' : ''}`}
         aria-label="Bảng xem nhanh sách"
       >
+        <div className="preview-drag-handle" aria-hidden="true" />
         <div className="preview-panel-top">
           <span className="preview-panel-badge">XEM NHANH SÁCH</span>
           <button
