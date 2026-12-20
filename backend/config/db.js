@@ -11,6 +11,11 @@ const dbConfig = {
   queueLimit: 0,
   enableKeepAlive: true,
   keepAliveInitialDelay: 0,
+  // Bật SSL khi kết nối tới cloud DB (Aiven), bỏ qua khi chạy localhost
+  ssl:
+    process.env.DB_HOST && process.env.DB_HOST !== 'localhost'
+      ? { rejectUnauthorized: false }
+      : undefined,
 };
 
 let pool = null;
