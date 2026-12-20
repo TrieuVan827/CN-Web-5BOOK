@@ -234,12 +234,44 @@ export default function Navbar({ children }) {
                 <Link to="/login" className="btn btn-outline btn-sm">
                   Đăng nhập
                 </Link>
-                <Link to="/register" className="btn btn-primary btn-sm">
+                <Link to="/register" className="btn btn-primary btn-sm header-register-btn">
                   Đăng ký
                 </Link>
               </div>
             )}
           </div>
+        </div>
+
+        {/* Thanh tìm kiếm gọn hiện trực tiếp trên điện thoại */}
+        <div className="mobile-inline-search-bar">
+          <form className="top-search-pill mobile-inline-search-form" onSubmit={handleSearch}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" strokeWidth="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Tìm tên sách, tác giả..."
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+            {keyword && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                onClick={() => {
+                  setKeyword('');
+                  navigate('/');
+                }}
+                aria-label="Xóa từ khóa"
+              >
+                ✕
+              </button>
+            )}
+            <button type="submit" className="search-submit-pill">
+              Tìm
+            </button>
+          </form>
         </div>
       </header>
 
